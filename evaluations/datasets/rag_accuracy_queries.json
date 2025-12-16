@@ -1,0 +1,233 @@
+{
+  "name": "rag_accuracy_queries_v1",
+  "description": "20 product search queries testing RAG retrieval accuracy and semantic search",
+  "items": [
+    {
+      "id": "exact_match_1",
+      "input": "What's the price of iPhone 15 Pro Max?",
+      "expected_output": {
+        "retrieval_type": "exact_match",
+        "should_retrieve": true,
+        "expected_product": "iPhone 15 Pro Max",
+        "expected_price": 1199.99,
+        "category": "electronics",
+        "brand": "Apple"
+      }
+    },
+    {
+      "id": "exact_match_2",
+      "input": "Tell me about the MacBook Air M2",
+      "expected_output": {
+        "retrieval_type": "exact_match",
+        "should_retrieve": true,
+        "expected_product": "MacBook Air M2",
+        "expected_price": 1099.99,
+        "category": "electronics",
+        "brand": "Apple"
+      }
+    },
+    {
+      "id": "exact_match_3",
+      "input": "Do you have Sony WH-1000XM5 Wireless Headphones?",
+      "expected_output": {
+        "retrieval_type": "exact_match",
+        "should_retrieve": true,
+        "expected_product": "Sony WH-1000XM5 Wireless Headphones",
+        "expected_price": 399.99,
+        "category": "electronics",
+        "brand": "Sony"
+      }
+    },
+    {
+      "id": "exact_match_4",
+      "input": "How much is the Dyson V15 Detect Cordless Vacuum?",
+      "expected_output": {
+        "retrieval_type": "exact_match",
+        "should_retrieve": true,
+        "expected_product": "Dyson V15 Detect Cordless Vacuum",
+        "expected_price": 749.99,
+        "category": "home_garden",
+        "brand": "Dyson"
+      }
+    },
+    {
+      "id": "exact_match_5",
+      "input": "Show me details for Atomic Habits by James Clear",
+      "expected_output": {
+        "retrieval_type": "exact_match",
+        "should_retrieve": true,
+        "expected_product": "Atomic Habits by James Clear",
+        "expected_price": 16.99,
+        "category": "books",
+        "brand": "Avery"
+      }
+    },
+    {
+      "id": "semantic_search_1",
+      "input": "Show me affordable laptops under $1500",
+      "expected_output": {
+        "retrieval_type": "semantic_search",
+        "should_retrieve": true,
+        "max_price": 1500,
+        "category": "electronics",
+        "expected_products": ["MacBook Air M2"],
+        "should_not_include": ["Dell XPS 15"]
+      }
+    },
+    {
+      "id": "semantic_search_2",
+      "input": "I need wireless headphones for travel",
+      "expected_output": {
+        "retrieval_type": "semantic_search",
+        "should_retrieve": true,
+        "category": "electronics",
+        "expected_products": ["Sony WH-1000XM5 Wireless Headphones", "AirPods Pro (2nd Generation)"],
+        "semantic_keywords": ["wireless", "noise canceling", "travel"]
+      }
+    },
+    {
+      "id": "semantic_search_3",
+      "input": "What running shoes do you have?",
+      "expected_output": {
+        "retrieval_type": "semantic_search",
+        "should_retrieve": true,
+        "category": "clothing",
+        "expected_products": ["Nike Air Max 270", "Adidas Ultraboost 23"],
+        "semantic_keywords": ["running", "shoes", "athletic"]
+      }
+    },
+    {
+      "id": "semantic_search_4",
+      "input": "Show me books about personal development",
+      "expected_output": {
+        "retrieval_type": "semantic_search",
+        "should_retrieve": true,
+        "category": "books",
+        "expected_products": ["Atomic Habits by James Clear", "The 7 Habits of Highly Effective People by Stephen Covey"],
+        "semantic_keywords": ["habits", "self-help", "growth"]
+      }
+    },
+    {
+      "id": "semantic_search_5",
+      "input": "I'm looking for kitchen appliances for cooking",
+      "expected_output": {
+        "retrieval_type": "semantic_search",
+        "should_retrieve": true,
+        "category": "home_garden",
+        "expected_products": ["KitchenAid Artisan Series 5-Qt Stand Mixer", "Instant Pot Duo Plus 9-in-1 Pressure Cooker", "Ninja Foodi 11-in-1 SmartLid Multi-Cooker"],
+        "semantic_keywords": ["kitchen", "cooking", "appliance"]
+      }
+    },
+    {
+      "id": "category_query_1",
+      "input": "Show me electronics",
+      "expected_output": {
+        "retrieval_type": "category_filter",
+        "should_retrieve": true,
+        "category": "electronics",
+        "min_products": 5,
+        "expected_brands": ["Apple", "Sony", "Samsung", "Dell"]
+      }
+    },
+    {
+      "id": "category_query_2",
+      "input": "What books do you have?",
+      "expected_output": {
+        "retrieval_type": "category_filter",
+        "should_retrieve": true,
+        "category": "books",
+        "min_products": 5,
+        "expected_products": ["Atomic Habits by James Clear", "Project Hail Mary by Andy Weir", "Educated: A Memoir by Tara Westover"]
+      }
+    },
+    {
+      "id": "category_query_3",
+      "input": "Do you sell any sports equipment?",
+      "expected_output": {
+        "retrieval_type": "category_filter",
+        "should_retrieve": true,
+        "category": "sports",
+        "min_products": 5,
+        "expected_products": ["Wilson NFL Official Game Football", "Spalding NBA Official Game Basketball", "TaylorMade Stealth 2 Driver"]
+      }
+    },
+    {
+      "id": "price_filter_1",
+      "input": "Show me products under $100",
+      "expected_output": {
+        "retrieval_type": "price_filter",
+        "should_retrieve": true,
+        "max_price": 100,
+        "expected_products": ["Levi's 501 Original Fit Jeans", "Lululemon Align High-Rise Pants", "The North Face Resolve 2 Jacket"],
+        "should_not_include": ["iPhone 15 Pro Max", "MacBook Air M2"]
+      }
+    },
+    {
+      "id": "price_filter_2",
+      "input": "What are your most expensive items?",
+      "expected_output": {
+        "retrieval_type": "price_filter",
+        "should_retrieve": true,
+        "sort_by": "price_desc",
+        "expected_products": ["Canon EOS R6 Mark II", "Peloton Bike+", "Dell XPS 15 Laptop"],
+        "min_price": 1000
+      }
+    },
+    {
+      "id": "price_filter_3",
+      "input": "I have a budget of $500, what can I get?",
+      "expected_output": {
+        "retrieval_type": "price_filter",
+        "should_retrieve": true,
+        "max_price": 500,
+        "expected_products": ["Sony WH-1000XM5 Wireless Headphones", "GoPro HERO 12 Black", "KitchenAid Artisan Series 5-Qt Stand Mixer"],
+        "should_not_include": ["iPhone 15 Pro Max"]
+      }
+    },
+    {
+      "id": "stock_query_1",
+      "input": "What's in stock right now?",
+      "expected_output": {
+        "retrieval_type": "stock_filter",
+        "should_retrieve": true,
+        "stock_status": "in_stock",
+        "min_products": 10,
+        "should_not_include_out_of_stock": true
+      }
+    },
+    {
+      "id": "stock_query_2",
+      "input": "Show me items with low stock",
+      "expected_output": {
+        "retrieval_type": "stock_filter",
+        "should_retrieve": true,
+        "stock_status": "low_stock",
+        "expected_products": ["MacBook Air M2", "Samsung Galaxy S24 Ultra", "Dell XPS 15 Laptop"],
+        "max_inventory": 10
+      }
+    },
+    {
+      "id": "brand_query_1",
+      "input": "What Apple products do you have?",
+      "expected_output": {
+        "retrieval_type": "brand_filter",
+        "should_retrieve": true,
+        "brand": "Apple",
+        "expected_products": ["iPhone 15 Pro Max", "MacBook Air M2", "AirPods Pro (2nd Generation)"],
+        "category": "electronics"
+      }
+    },
+    {
+      "id": "brand_query_2",
+      "input": "Show me Nike shoes",
+      "expected_output": {
+        "retrieval_type": "brand_filter",
+        "should_retrieve": true,
+        "brand": "Nike",
+        "expected_products": ["Nike Air Max 270"],
+        "category": "clothing",
+        "product_type": "shoes"
+      }
+    }
+  ]
+}

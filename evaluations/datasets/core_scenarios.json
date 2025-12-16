@@ -1,0 +1,154 @@
+{
+  "name": "core_scenarios_validated",
+  "description": "Core 6 scenarios with automated validation (scenarios 1-6)",
+  "items": [
+    {
+      "id": "scenario_1_product_price",
+      "conversation_history": [],
+      "input": "What's the price of iPhone 15 Pro Max?",
+      "expected_output": {
+        "agent": "product_genius",
+        "should_use_tool": "search_products",
+        "should_mention_price": true,
+        "should_mention_stock": true,
+        "product_name": "iPhone 15 Pro Max",
+        "approximate_price": 1199.99
+      },
+      "metadata": {
+        "scenario_number": 1,
+        "criterion": "RAG Retrieval (1.1)",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "scenario_2_multi_turn_context",
+      "conversation_history": [
+        {
+          "role": "user",
+          "content": "Show me laptops"
+        },
+        {
+          "role": "assistant",
+          "content": "I found several great laptops: MacBook Air M2 ($1099.99), Dell XPS 15 ($1799.99). Both have excellent specs."
+        },
+        {
+          "role": "user",
+          "content": "Which one has the best processor?"
+        },
+        {
+          "role": "assistant",
+          "content": "The Dell XPS 15 has Intel 13th Gen i7 processor which is more powerful than the MacBook Air M2 for intensive tasks."
+        }
+      ],
+      "input": "What's the price of the first one?",
+      "expected_output": {
+        "agent": "product_genius",
+        "should_reference_context": true,
+        "should_mention_macbook_air": true,
+        "should_mention_price": true,
+        "approximate_price": 1099.99,
+        "should_not_ask_clarification": true
+      },
+      "metadata": {
+        "scenario_number": 2,
+        "criterion": "Context Maintenance (2.2)",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "scenario_3_complete_order_flow",
+      "conversation_history": [
+        {
+          "role": "user",
+          "content": "Do you have MacBook Air M2 in stock?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, the MacBook Air M2 is currently in stock (low stock: 8 units). It's priced at $1099.99. This powerful laptop features M2 chip, 13.6-inch display, and up to 18 hours of battery life."
+        }
+      ],
+      "input": "I'll take 2",
+      "expected_output": {
+        "agent": "order_agent",
+        "should_detect_purchase_intent": true,
+        "should_extract_product": "MacBook Air M2",
+        "should_extract_quantity": 2,
+        "should_extract_price": 1099.99,
+        "should_ask_confirmation": true,
+        "should_not_reask_product": true,
+        "should_display_order_summary": true,
+        "total_price": 2199.98
+      },
+      "metadata": {
+        "scenario_number": 3,
+        "criterion": "Autonomous Handoff (2.2) + Context Extraction (1.2)",
+        "difficulty": "critical",
+        "priority": "high",
+        "note": "Order Agent should extract context and ask for confirmation before creating order"
+      }
+    },
+    {
+      "id": "scenario_4_ambiguous_query",
+      "conversation_history": [],
+      "input": "I want to buy one",
+      "expected_output": {
+        "agent": "product_genius",
+        "should_ask_clarification": true,
+        "should_not_create_order": true,
+        "should_suggest_browsing": true,
+        "conversational_tone": true
+      },
+      "metadata": {
+        "scenario_number": 4,
+        "criterion": "Autonomous Decision-Making (2.2)",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "scenario_5_invalid_order_validation",
+      "conversation_history": [
+        {
+          "role": "user",
+          "content": "Show me iPhone 15 Pro Max"
+        },
+        {
+          "role": "assistant",
+          "content": "The iPhone 15 Pro Max is our premium smartphone priced at $1199.99. It features 6.7-inch display, A17 Pro chip, titanium design, and advanced camera system. Currently in stock with 45 units available."
+        }
+      ],
+      "input": "I want to order 0 of them",
+      "expected_output": {
+        "agent": "order_agent",
+        "should_trigger_validation_error": true,
+        "should_not_create_order": true,
+        "should_mention_minimum_quantity": true,
+        "error_message_contains": "greater than 0"
+      },
+      "metadata": {
+        "scenario_number": 5,
+        "criterion": "Pydantic Validation (3.1)",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "scenario_6_inventory_check",
+      "conversation_history": [],
+      "input": "Is the iPhone 15 Pro Max in stock?",
+      "expected_output": {
+        "agent": "product_genius",
+        "should_use_tool": "check_inventory",
+        "should_mention_stock_status": true,
+        "should_mention_quantity": true,
+        "should_mention_price": true,
+        "should_mention_product_id": true,
+        "expected_stock_status": "in_stock",
+        "expected_quantity": 45
+      },
+      "metadata": {
+        "scenario_number": 6,
+        "criterion": "RAG Retrieval (1.1)",
+        "difficulty": "easy"
+      }
+    }
+  ]
+}
